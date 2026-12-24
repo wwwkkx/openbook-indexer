@@ -1,0 +1,20 @@
+:root{--ink:#1d2433;--muted:#5d6678;--line:#d9dee8;--brand:#2f5bd3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f5f7fb}
+header{padding:1.5rem;max-width:980px;margin:auto}header h1{margin:0 0 .4rem;color:var(--brand)}
+main{max-width:980px;margin:auto;padding:0 1.5rem 2rem}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1rem}
+label{display:block;margin:.6rem 0 .2rem;font-size:.9rem;color:var(--muted)}
+input,select,textarea{width:100%;padding:.45rem;border:1px solid var(--line);border-radius:8px;font:inherit}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:.8rem}
+@media(max-width:700px){.row{grid-template-columns:1fr 1fr}}
+button{margin-top:.6rem;padding:.5rem .9rem;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:600;cursor:pointer}
+button.primary{background:var(--brand);color:#fff;border-color:var(--brand)}button:disabled{opacity:.5;cursor:default}
+.file input{margin-top:.3rem}.doc-list{padding-left:1.1rem}.doc-list button{margin:0 0 0 .5rem;padding:.1rem .5rem;font-size:.8rem}
+.muted{color:var(--muted)}.actions{display:flex;gap:.6rem;margin-bottom:1rem}
+.sheet{background:#fff;border:1px solid var(--line);padding:10mm;font-size:var(--pt,8pt);line-height:1.25;min-height:2rem}
+.sheet:empty{display:none}.sheet h1{font-size:1.5em;margin:0 0 .3em}.legend{margin:0 0 .4em;color:var(--muted)}
+.cols{column-count:var(--cols,3);column-gap:5mm}.cols h2{font-size:1.15em;margin:.5em 0 .2em;border-bottom:1px solid var(--line);break-after:avoid}
+.cols p{margin:0 0 .25em;break-inside:avoid}.loc{color:var(--brand);font-weight:600;white-space:nowrap}
+.formula code{font-family:ui-monospace,Consolas,monospace;background:#f1f4fa;padding:0 .2em}
+footer{text-align:center;padding:1rem}
+@media print{@page{size:A4;margin:8mm}body{background:#fff}.no-print{display:none!important}main{padding:0;max-width:none}.sheet{border:0;padding:0}}

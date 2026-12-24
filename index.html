@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenBook Indexer · one-page index for open-book exams</title>
+  <meta name="description" content="Turn your lecture notes into a printable one-page index for open-book exams. Runs entirely in your browser.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="no-print">
+    <h1>OpenBook Indexer</h1>
+    <p>Open-book exam tomorrow and 200 pages of notes? Drop them in and get a printable one-page index: an A–Z term list with page numbers, a glossary and a formula sheet. Everything runs in your browser; your notes never leave your device.</p>
+  </header>
+  <main>
+    <section class="no-print panel" aria-labelledby="in-h">
+      <h2 id="in-h">1. Add your notes</h2>
+      <p class="muted">Plain text or Markdown, one file per lecture. Page markers like <code>--- page 12 ---</code> or <code>[p. 12]</code> give page numbers; headings give the outline.</p>
+      <label class="file">Choose .txt / .md files <input id="files" type="file" accept=".txt,.md,.markdown,text/plain" multiple></label>
+      <button id="sample" type="button">Try sample notes</button>
+      <label for="paste">…or paste notes</label>
+      <textarea id="paste" rows="8" placeholder="# Lecture 1: ...&#10;--- page 1 ---&#10;**Term**: definition ..."></textarea>
+      <ul id="doc-list" class="doc-list"></ul>
+      <div class="row">
+        <label>Title <input id="title" value="Open-book index"></label>
+        <label>Max terms <input id="max-terms" type="number" min="10" max="300" value="80"></label>
+        <label>Text size <select id="size"><option value="7">Tiny (7pt)</option><option value="8" selected>Small (8pt)</option><option value="9">Normal (9pt)</option></select></label>
+        <label>Columns <select id="cols"><option>2</option><option selected>3</option><option>4</option></select></label>
+      </div>
+      <button id="build" type="button" class="primary">Build my index</button>
+      <p id="status" role="status" class="muted"></p>
+    </section>
+    <section class="no-print panel" aria-labelledby="q-h">
+      <h2 id="q-h">2. Check coverage</h2>
+      <label for="query">Is this topic in my notes?</label>
+      <input id="query" placeholder="e.g. safety stock">
+      <ul id="hits"></ul>
+    </section>
+    <div class="no-print actions">
+      <button id="print" type="button" class="primary" disabled>Print / save as PDF</button>
+      <button id="download" type="button" disabled>Download Markdown</button>
+    </div>
+    <article id="sheet" class="sheet" aria-label="Your index sheet"></article>
+  </main>
+  <footer class="no-print muted">OpenBook Indexer · built for GenHacks 2026 · no data leaves your browser</footer>
+</body>
+</html>
